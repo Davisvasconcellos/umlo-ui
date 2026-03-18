@@ -1,0 +1,11 @@
+/node_modules
+/dist
+/build
+/release
+/.vscode
+/.agent
+/.github
+/.idea
+/.cursor
+/.antigravity
+/.gemini

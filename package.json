@@ -3,13 +3,25 @@
     "version": "1.0.0",
     "description": "UMLO Distributed AI Processing Client",
     "main": "main.js",
+    "author": {
+        "name": "UMLO",
+        "email": "davisvasconcellos@gmail.com"
+    },
+    "build": {
+        "appId": "com.umlo.app",
+        "productName": "UMLO",
+        "win": {
+            "target": "nsis"
+        }
+    },
     "scripts": {
-        "start": "electron ."
+        "start": "electron .",
+        "build": "electron-builder"
     },
     "keywords": [],
-    "author": "",
     "license": "ISC",
     "devDependencies": {
-        "electron": "^31.0.0"
+        "electron": "^31.0.0",
+        "electron-builder": "^26.8.1"
     }
 }

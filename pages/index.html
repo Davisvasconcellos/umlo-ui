@@ -9,8 +9,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Alpine.js CDN -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="../assets/js/app.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -54,28 +54,45 @@
 <body class="bg-[#050505] text-foreground font-sans antialiased overflow-hidden" x-data="umloApp">
 
     <div class="flex flex-col h-screen overflow-hidden">
-        <!-- Header -->
+        <!-- Global App Control Bar (Always on Top) -->
+        <div
+            class="fixed top-0 left-0 right-0 z-[60] h-8 bg-[#050505] flex items-center justify-between px-4 drag border-b border-white/5">
+            <div class="flex items-center gap-2">
+                <div
+                    class="h-3 w-3 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
+                    <div class="h-1.5 w-1.5 rounded-full bg-emerald-500"></div>
+                </div>
+                <span class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">UMLO Desktop</span>
+            </div>
+            <div class="flex items-center gap-1 no-drag">
+                <button @click="window.umloAPI.minimize()"
+                    class="h-6 w-6 flex items-center justify-center text-neutral-600 hover:text-white transition-colors hover:bg-white/5 rounded-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+                <button @click="window.umloAPI.close()"
+                    class="h-6 w-6 flex items-center justify-center text-neutral-600 hover:text-red-500 transition-colors hover:bg-red-500/10 rounded-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Header -->
         <header
-            class="fixed top-0 left-0 right-0 z-50 bg-[#050505]/90 backdrop-blur-md px-6 py-3 flex items-center justify-between border-b border-white/5">
+            class="fixed top-8 left-0 right-0 z-50 bg-[#050505]/90 backdrop-blur-md px-6 py-3 flex items-center justify-between border-b border-white/5">
             <div class="flex items-center gap-3">
                 <div
                     class="h-8 w-8 rounded-lg bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
                     <div class="h-4 w-4 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.8)]"></div>
                 </div>
                 <div>
-                    <h2 class="text-sm font-bold text-white tracking-tight uppercase">UMLO</h2>
-                    <div class="flex items-center gap-1.5 -mt-0.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
-                            :class="isRunning ? 'text-emerald-500' : 'text-neutral-500'">
-                            <path d="M12 20h.01"></path>
-                            <path d="M2 8.82a15 15 0 0 1 20 0"></path>
-                            <path d="M5 12.859a10 10 0 0 1 14 0"></path>
-                            <path d="M8.5 16.429a5 5 0 0 1 7 0"></path>
-                        </svg>
-                        <span class="text-[9px] uppercase font-bold tracking-widest text-neutral-500"
-                            x-text="isRunning ? 'Processando' : 'Ocioso'">Ocioso</span>
-                    </div>
+                    <h2 class="text-sm font-bold text-white tracking-tight uppercase">Dashboard</h2>
                 </div>
             </div>
             <div class="flex items-center gap-5">
@@ -96,7 +113,7 @@
                         <circle cx="12" cy="12" r="3"></circle>
                     </svg>
                 </a>
-                <button @click="logout()" class="text-neutral-500 hover:text-white transition-colors">
+                <button @click="logout()" class="text-neutral-500 hover:text-red-400 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -108,7 +125,7 @@
         </header>
 
         <!-- Main Content -->
-        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 pt-24 space-y-8">
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 pt-28 space-y-8">
 
             <!-- Wide Health Status Bar -->
             <div
