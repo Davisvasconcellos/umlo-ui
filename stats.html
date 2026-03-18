@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMLO - Estatísticas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        primary: {
+                            DEFAULT: '#fafafa',
+                            foreground: '#18181b'
+                        },
+                        secondary: {
+                            DEFAULT: '#27272a',
+                            foreground: '#fafafa'
+                        },
+                        muted: {
+                            DEFAULT: '#27272a',
+                            foreground: '#a1a1aa'
+                        },
+                        accent: {
+                            DEFAULT: '#27272a',
+                            foreground: '#fafafa'
+                        },
+                        card: {
+                            DEFAULT: '#09090b',
+                            foreground: '#fafafa'
+                        },
+                        border: '#27272a',
+                        input: '#27272a',
+                        success: '#22c55e',
+                        warning: '#f59e0b',
+                        info: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#050505] text-foreground font-sans antialiased overflow-hidden animate-fade-in" x-data="umloApp">
+
+    <div class="flex flex-col h-screen overflow-hidden animate-slide-up">
+        <!-- Sheet Handle / Top Bar -->
+        <div class="flex justify-center pt-3 shrink-0">
+            <div class="h-1.5 w-12 rounded-full bg-neutral-800"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="px-6 py-4 flex items-center justify-between shrink-0">
+            <h1 class="text-xl font-bold text-white tracking-tight">Estatísticas</h1>
+            <a href="index.html"
+                class="flex items-center justify-center h-10 w-10 text-neutral-500 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </a>
+        </header>
+
+        <!-- Main Content (Scrollable) -->
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-10">
+
+            <!-- Performance Section -->
+            <section>
+                <h3 class="text-[10px] uppercase font-bold tracking-[0.2em] text-neutral-600 mb-6 font-mono">Performance
+                </h3>
+                <div class="space-y-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-neutral-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="opacity-50">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            <span class="text-sm font-medium">Tempo Ativo</span>
+                        </div>
+                        <span class="text-sm font-bold text-white">47h 23m</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-neutral-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="opacity-50">
+                                <path d="M11 11 3-3-3-3" />
+                                <path d="M18.4 5.6C21 8.2 21 12.4 18.4 15c-2.6 2.6-6.8 2.6-9.4 0" />
+                            </svg>
+                            <span class="text-sm font-medium">Contribuição Total</span>
+                        </div>
+                        <span class="text-sm font-bold text-emerald-500">2.847</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-neutral-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="opacity-50">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                            <span class="text-sm font-medium">Velocidade</span>
+                        </div>
+                        <span class="text-sm font-bold text-white">1.4 TFLOPS</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resource Usage -->
+            <section>
+                <h3 class="text-[10px] uppercase font-bold tracking-[0.2em] text-neutral-600 mb-6 font-mono">Uso de
+                    Recursos</h3>
+                <div class="space-y-6">
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-bold text-neutral-400">
+                            <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12"
+                                    height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="opacity-50">
+                                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                                    <rect x="9" y="9" width="6" height="6" />
+                                    <path d="M15 2v2" />
+                                    <path d="M15 20v2" />
+                                    <path d="M2 15h2" />
+                                    <path d="M2 9h2" />
+                                    <path d="M20 15h2" />
+                                    <path d="M20 9h2" />
+                                    <path d="M9 2v2" />
+                                    <path d="M9 20v2" />
+                                </svg> CPU</span>
+                            <span class="text-white" x-text="isRunning ? '60%' : '0%'">0%</span>
+                        </div>
+                        <div class="h-1 w-full bg-neutral-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-neutral-700 transition-all duration-1000"
+                                :class="isRunning ? 'w-[60%]' : 'w-0'"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-bold text-neutral-400">
+                            <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12"
+                                    height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="opacity-50">
+                                    <path d="m12 14 4-4" />
+                                    <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+                                </svg> GPU</span>
+                            <span class="text-white" x-text="isRunning ? '45%' : '0%'">0%</span>
+                        </div>
+                        <div class="h-1 w-full bg-neutral-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-neutral-700 transition-all duration-1000"
+                                :class="isRunning ? 'w-[45%]' : 'w-0'"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-bold text-neutral-400">
+                            <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12"
+                                    height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="opacity-50">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 2a10 10 0 0 1 10 10" />
+                                </svg> Memória</span>
+                            <span class="text-white">0%</span>
+                        </div>
+                        <div class="h-1 w-full bg-neutral-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-neutral-700 transition-all duration-1000 w-0"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History -->
+            <section>
+                <h3 class="text-[10px] uppercase font-bold tracking-[0.2em] text-neutral-600 mb-6 font-mono">Histórico
+                </h3>
+                <div class="divide-y divide-white/5 border-t border-white/5">
+                    <template x-for="item in [
+                        { date: 'Hoje', tasks: 18, cont: '+124' },
+                        { date: 'Ontem', tasks: 31, cont: '+203' },
+                        { date: '15 Mar', tasks: 27, cont: '+189' },
+                        { date: '14 Mar', tasks: 22, cont: '+156' },
+                        { date: '13 Mar', tasks: 25, cont: '+178' }
+                    ]">
+                        <div class="flex items-center justify-between py-4">
+                            <div class="flex items-baseline gap-3">
+                                <p class="text-base font-bold text-white" x-text="item.date"></p>
+                                <p class="text-[11px] text-neutral-600 font-medium" x-text="item.tasks + ' tarefas'">
+                                </p>
+                            </div>
+                            <span class="text-base font-bold text-emerald-500" x-text="item.cont"></span>
+                        </div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="pb-10">
+                <h3 class="text-[10px] uppercase font-bold tracking-[0.2em] text-neutral-600 mb-6 font-mono">Projetos
+                    Contribuídos</h3>
+                <div class="space-y-4">
+                    <template x-for="proj in [
+                        { name: 'GPT Research', tasks: 234, color: 'bg-emerald-500' },
+                        { name: 'Medical AI', tasks: 189, color: 'bg-sky-500' },
+                        { name: 'Climate Model', tasks: 156, color: 'bg-amber-500' }
+                    ]">
+                        <div
+                            class="flex items-center gap-4 p-4 bg-[#0f0f0f] border border-white/5 rounded-2xl shadow-sm">
+                            <div class="h-12 w-12 rounded-xl flex items-center justify-center shrink-0"
+                                :class="proj.color + '/20'">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" :class="'text-' + proj.color.split('-')[1] + '-500'">
+                                    <path
+                                        d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-base font-bold text-white leading-tight" x-text="proj.name"></p>
+                                <p class="text-xs text-neutral-500 font-medium mt-0.5"
+                                    x-text="proj.tasks + ' tarefas processadas'"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+
+</html>

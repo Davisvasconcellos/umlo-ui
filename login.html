@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMLO - Login</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0a0a0a',
+                        foreground: '#ffffff',
+                        primary: {
+                            DEFAULT: '#059669', // Emerald 600
+                            foreground: '#ffffff'
+                        },
+                        secondary: '#1a1a1a',
+                        muted: {
+                            DEFAULT: '#1a1a1a',
+                            foreground: '#737373'
+                        },
+                        border: '#262626',
+                        input: '#0f0f0f',
+                        success: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-foreground font-sans antialiased" x-data="umloApp">
+    <div class="flex min-h-screen items-center justify-center p-6">
+        <div class="w-full max-w-sm">
+            <!-- Header Section -->
+            <div class="mb-10 text-center">
+                <div
+                    class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#064e3b]/20 border border-[#064e3b]/30">
+                    <div class="h-8 w-8 rounded-lg bg-[#10b981] shadow-[0_0_20px_rgba(16,185,129,0.4)]"></div>
+                </div>
+                <h1 class="text-3xl font-bold tracking-tight text-white mb-1">UMLO</h1>
+                <p class="text-sm text-neutral-500">Uma Mão Lava Outra</p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="space-y-6" @submit.prevent="login()">
+                <div class="space-y-2">
+                    <label for="token" class="text-sm font-semibold text-neutral-200">Token de Acesso</label>
+                    <div class="relative group">
+                        <span
+                            class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500 group-focus-within:text-emerald-500 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z">
+                                </path>
+                                <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                            </svg>
+                        </span>
+                        <input id="token" type="password" placeholder="Insira seu token" x-model="currentToken"
+                            class="w-full h-12 pl-11 pr-4 py-2 bg-[#0f0f0f] border border-neutral-800 rounded-lg text-sm outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 transition-all placeholder:text-neutral-600">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="flex items-center justify-center gap-2 w-full h-12 bg-[#064e3b] hover:bg-[#065f46] text-emerald-400 font-bold rounded-lg transition-all active:scale-[0.99] shadow-lg shadow-black/20">
+                    Entrar na Rede
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Info Box -->
+            <div class="mt-8 rounded-lg bg-secondary/50 border border-border p-4">
+                <p class="text-xs text-muted-foreground text-center line-relaxed">
+                    Seu token foi enviado por e-mail ao se registrar. Caso não tenha recebido, entre em contato com o
+                    suporte.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

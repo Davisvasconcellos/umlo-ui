@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMLO - Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        primary: {
+                            DEFAULT: '#fafafa',
+                            foreground: '#18181b'
+                        },
+                        secondary: {
+                            DEFAULT: '#27272a',
+                            foreground: '#fafafa'
+                        },
+                        muted: {
+                            DEFAULT: '#27272a',
+                            foreground: '#a1a1aa'
+                        },
+                        accent: {
+                            DEFAULT: '#27272a',
+                            foreground: '#fafafa'
+                        },
+                        card: {
+                            DEFAULT: '#09090b',
+                            foreground: '#fafafa'
+                        },
+                        border: '#27272a',
+                        input: '#27272a',
+                        success: '#22c55e',
+                        warning: '#f59e0b',
+                        info: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#050505] text-foreground font-sans antialiased overflow-hidden" x-data="umloApp">
+
+    <div class="flex flex-col h-screen overflow-hidden">
+        <!-- Header -->
+        <header
+            class="fixed top-0 left-0 right-0 z-50 bg-[#050505]/90 backdrop-blur-md px-6 py-3 flex items-center justify-between border-b border-white/5">
+            <div class="flex items-center gap-3">
+                <div
+                    class="h-8 w-8 rounded-lg bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
+                    <div class="h-4 w-4 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.8)]"></div>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-white tracking-tight uppercase">UMLO</h2>
+                    <div class="flex items-center gap-1.5 -mt-0.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                            :class="isRunning ? 'text-emerald-500' : 'text-neutral-500'">
+                            <path d="M12 20h.01"></path>
+                            <path d="M2 8.82a15 15 0 0 1 20 0"></path>
+                            <path d="M5 12.859a10 10 0 0 1 14 0"></path>
+                            <path d="M8.5 16.429a5 5 0 0 1 7 0"></path>
+                        </svg>
+                        <span class="text-[9px] uppercase font-bold tracking-widest text-neutral-500"
+                            x-text="isRunning ? 'Processando' : 'Ocioso'">Ocioso</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="stats.html" class="text-neutral-500 hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </a>
+                <a href="config.html" class="text-neutral-500 hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+                        </path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </a>
+                <button @click="logout()" class="text-neutral-500 hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 pt-24 space-y-8">
+
+            <!-- Wide Health Status Bar -->
+            <div
+                class="w-full h-10 px-4 rounded-xl bg-emerald-950/20 flex items-center justify-center gap-2.5 border border-emerald-500/10 shadow-[inner_0_1px_10px_rgba(0,0,0,0.5)] transition-all">
+                <div class="h-2 w-2 rounded-full bg-emerald-500" :class="isRunning ? 'animate-pulse' : ''"></div>
+                <span class="text-xs font-bold text-emerald-500 tracking-wide">Rede saudável</span>
+            </div>
+
+            <!-- Start/Pause Action -->
+            <div class="flex flex-col items-center py-2">
+                <button @click="toggleStart()"
+                    class="group relative flex h-32 w-32 items-center justify-center rounded-full transition-all duration-700 ease-out border border-white/5 shadow-2xl"
+                    :class="isRunning ? 'bg-[#10b981] animate-pulse-green' : 'bg-[#0f0f0f] hover:bg-[#151515]'">
+                    <template x-if="!isRunning">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="h-12 w-12 text-white ml-1.5 transition-transform group-active:scale-90"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 3l14 9-14 9V3z"></path>
+                        </svg>
+                    </template>
+                    <template x-if="isRunning">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-[#052e16]" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                    </template>
+                </button>
+                <div class="mt-6 text-center">
+                    <p class="text-lg font-bold text-white tracking-tight"
+                        x-text="isRunning ? 'Contribuindo com a rede' : 'Pronto para ajudar'"></p>
+                    <p class="text-xs text-neutral-500 mt-1"
+                        x-text="isRunning ? 'Clique para pausar' : 'Clique para iniciar'"></p>
+                </div>
+
+                <!-- Token Gain Label -->
+                <div x-show="isRunning" x-transition
+                    class="mt-4 px-4 py-1.5 bg-[#064e3b]/20 border border-[#10b981]/30 rounded-full">
+                    <span class="text-[10px] font-bold text-[#10b981] uppercase tracking-wider">+12 tokens agora</span>
+                </div>
+            </div>
+
+            <!-- Active Project Card -->
+            <div x-show="isRunning" x-transition class="rounded-2xl bg-[#0f0f0f] border border-white/5 p-4 shadow-sm">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-[9px] uppercase font-bold tracking-widest text-neutral-600 mb-1">Processando
+                            agora</p>
+                        <h4 class="text-base font-bold text-white leading-tight">Climate Model</h4>
+                        <p class="text-[10px] text-neutral-500 mt-0.5">Modelo de linguagem • Fase 2</p>
+                    </div>
+                    <span class="text-xs font-bold text-emerald-500">67%</span>
+                </div>
+                <div class="h-1 rounded-full bg-neutral-900 overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full transition-all duration-1000" style="width: 67%">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="p-4 bg-[#0f0f0f] border border-white/5 rounded-2xl shadow-sm">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Hoje</span>
+                        <span class="text-[11px] font-bold text-white">3h 42m</span>
+                    </div>
+                    <div class="h-1 w-full bg-neutral-900 rounded-full overflow-hidden mb-2.5">
+                        <div class="h-full bg-emerald-500 rounded-full" style="width: 46%"></div>
+                    </div>
+                    <p class="text-[10px] text-neutral-600 font-medium tracking-tight">46% do limite diário</p>
+                </div>
+
+                <div class="p-4 bg-[#0f0f0f] border border-white/5 rounded-2xl shadow-sm">
+                    <div class="flex justify-between items-start mb-1.5">
+                        <span class="text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Meta
+                            Semanal</span>
+                        <div class="text-[11px] font-bold">
+                            <span class="text-white">423</span><span class="text-neutral-600">/500</span>
+                        </div>
+                    </div>
+                    <div class="h-1 w-full bg-neutral-900 rounded-full overflow-hidden mb-2.5">
+                        <div class="h-full bg-amber-500 rounded-full" style="width: 84%"></div>
+                    </div>
+                    <p class="text-[10px] text-neutral-600 font-medium tracking-tight">Faltam 77 tokens</p>
+                </div>
+
+                <!-- Secondary Stats -->
+                <div class="p-4 bg-[#0f0f0f] border border-white/5 rounded-2xl shadow-sm flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2 text-neutral-500 mb-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="opacity-40">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Demanda</span>
+                    </div>
+                    <span class="text-base font-bold text-emerald-500">Alta</span>
+                    <p class="text-[10px] text-neutral-600">Rede saudável</p>
+                </div>
+
+                <div class="p-4 bg-[#0f0f0f] border border-white/5 rounded-2xl shadow-sm flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2 text-neutral-500 mb-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="opacity-40">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Tempo Médio</span>
+                    </div>
+                    <span class="text-base font-bold text-white">1.2s</span>
+                    <p class="text-[10px] text-neutral-600">Resposta rápida</p>
+                </div>
+
+                <div class="p-4 bg-[#0f0f0f] border border-white/5 rounded-2xl shadow-sm flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2 text-neutral-500 mb-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="opacity-40">
+                            <path d="M11 11 3-3-3-3" />
+                            <path d="M18.4 5.6C21 8.2 21 12.4 18.4 15c-2.6 2.6-6.8 2.6-9.4 0" />
+                        </svg>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Contribuição</span>
+                    </div>
+                    <span class="text-base font-bold text-emerald-500">2.847</span>
+                </div>
+
+                <div class="p-4 bg-[#0f0f0f] border border-white/5 rounded-2xl shadow-sm flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2 text-neutral-500 mb-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="opacity-40">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                            <path d="M4 22h16" />
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                        </svg>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Ranking</span>
+                    </div>
+                    <span class="text-base font-bold text-white">#156</span>
+                </div>
+            </div>
+
+            <!-- Compact Projects Summary -->
+            <div class="p-4 rounded-2xl bg-[#0f0f0f] border border-white/5 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <p class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">Projetos Impactados
+                        </p>
+                        <p class="text-2xl font-bold text-white mt-1">12</p>
+                    </div>
+                    <div class="flex items-center -space-x-2">
+                        <div
+                            class="h-7 w-7 rounded-full bg-neutral-800 border-2 border-[#0f0f0f] flex items-center justify-center text-[10px] font-bold text-neutral-400">
+                            A</div>
+                        <div
+                            class="h-7 w-7 rounded-full bg-neutral-800 border-2 border-[#0f0f0f] flex items-center justify-center text-[10px] font-bold text-neutral-400">
+                            B</div>
+                        <div
+                            class="h-7 w-7 rounded-full bg-neutral-800 border-2 border-[#0f0f0f] flex items-center justify-center text-[10px] font-bold text-neutral-400">
+                            C</div>
+                        <div
+                            class="h-7 w-7 rounded-full bg-emerald-500/20 border-2 border-[#0f0f0f] flex items-center justify-center text-[9px] font-bold text-emerald-500">
+                            +9</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span
+                        class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/5 text-[9px] font-bold text-neutral-400">Pesquisa
+                        (5)</span>
+                    <span
+                        class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/5 text-[9px] font-bold text-neutral-400">Educação
+                        (4)</span>
+                    <span
+                        class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/5 text-[9px] font-bold text-neutral-400">Open
+                        Source (3)</span>
+                </div>
+            </div>
+
+            <!-- Footer Link -->
+            <div class="pb-10">
+                <a href="stats.html"
+                    class="flex items-center justify-between p-4 rounded-2xl bg-[#0f0f0f]/50 border border-white/5 hover:bg-[#151515] transition-all group">
+                    <span class="text-xs font-bold text-neutral-300 group-hover:text-white transition-colors">Ver
+                        estatísticas detalhadas</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="text-neutral-600 group-hover:text-emerald-500 transition-colors">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </a>
+            </div>
+        </main>
+</body>
+
+</html>

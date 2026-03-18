@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMLO - Configurações</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        primary: {
+                            DEFAULT: '#fafafa',
+                            foreground: '#18181b'
+                        },
+                        secondary: {
+                            DEFAULT: '#27272a',
+                            foreground: '#fafafa'
+                        },
+                        muted: {
+                            DEFAULT: '#27272a',
+                            foreground: '#a1a1aa'
+                        },
+                        accent: {
+                            DEFAULT: '#27272a',
+                            foreground: '#fafafa'
+                        },
+                        card: {
+                            DEFAULT: '#09090b',
+                            foreground: '#fafafa'
+                        },
+                        border: '#27272a',
+                        input: '#27272a',
+                        success: '#22c55e',
+                        warning: '#f59e0b',
+                        info: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#050505] text-foreground font-sans antialiased overflow-hidden animate-fade-in" x-data="umloApp">
+
+    <div class="flex flex-col h-screen overflow-hidden animate-slide-up">
+        <!-- Sheet Handle -->
+        <div class="flex justify-center pt-3 shrink-0">
+            <div class="h-1.5 w-12 rounded-full bg-neutral-800"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="px-6 py-3 flex items-center justify-between shrink-0">
+            <h1 class="text-xl font-bold text-white tracking-tight">Configurações</h1>
+            <a href="index.html"
+                class="flex items-center justify-center h-10 w-10 text-neutral-500 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </a>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto custom-scrollbar px-6 py-2 space-y-5" x-data="{ 
+            idleTime: '5 min', 
+            cpuLimit: 70, 
+            dailyLimit: 8,
+            startWithWindows: false,
+            pauseOnFullscreen: false,
+            port: '3000',
+            token: 'umlo_k8x2m9p4q7w1e6r3t0y5u8i',
+            isSpinning: false
+        }">
+
+            <!-- Idle Time -->
+            <section class="space-y-2">
+                <div class="text-left">
+                    <label class="text-sm font-bold text-white">Tempo de Ociosidade</label>
+                    <p class="text-[11px] text-neutral-600">Tempo que o computador deve ficar ocioso antes de ativar</p>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5">
+                    <template
+                        x-for="time in ['1 min', '3 min', '5 min', '10 min', '15 min', '30 min', '1h', '2h', '4h', '8h']">
+                        <button @click="idleTime = time"
+                            class="py-1.5 rounded-lg text-[11px] font-bold transition-all border"
+                            :class="idleTime === time ? 'bg-[#10b981] text-[#052e16] border-[#10b981]' : 'bg-[#0f0f0f] text-neutral-600 border-white/5 hover:border-neutral-700'"
+                            x-text="time"></button>
+                    </template>
+                </div>
+            </section>
+
+            <!-- CPU Limit -->
+            <section class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-sm font-bold text-white">Uso Máximo de CPU</label>
+                    <span class="text-sm font-bold text-[#10b981]" x-text="cpuLimit + '%'"></span>
+                </div>
+                <p class="text-[11px] text-neutral-600">Limite máximo de CPU que a aplicação pode utilizar</p>
+                <div class="relative h-5 flex items-center">
+                    <input type="range" min="10" max="100" step="5" x-model="cpuLimit"
+                        class="w-full h-1 rounded-lg appearance-none cursor-pointer accent-white"
+                        :style="`background: linear-gradient(to right, #10b981 0%, #10b981 ${((cpuLimit - 10) / 90) * 100}%, #1a1a1a ${((cpuLimit - 10) / 90) * 100}%, #1a1a1a 100%)`">
+                </div>
+                <div class="flex justify-between text-[10px] text-neutral-600 font-bold uppercase tracking-tight">
+                    <span>10%</span>
+                    <span>50%</span>
+                    <span>100%</span>
+                </div>
+            </section>
+
+            <!-- Daily Limit -->
+            <section class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-sm font-bold text-white">Limite Diário</label>
+                    <span class="text-sm font-bold text-[#10b981]" x-text="dailyLimit + 'h'"></span>
+                </div>
+                <p class="text-[11px] text-neutral-600">Tempo máximo de atividade por dia (pausa automaticamente)</p>
+                <div class="relative h-5 flex items-center">
+                    <input type="range" min="1" max="24" step="1" x-model="dailyLimit"
+                        class="w-full h-1 rounded-lg appearance-none cursor-pointer accent-white"
+                        :style="`background: linear-gradient(to right, #10b981 0%, #10b981 ${((dailyLimit - 1) / 23) * 100}%, #1a1a1a ${((dailyLimit - 1) / 23) * 100}%, #1a1a1a 100%)`">
+                </div>
+                <div class="flex justify-between text-[10px] text-neutral-600 font-bold uppercase tracking-tight">
+                    <span>1h</span>
+                    <span>12h</span>
+                    <span>24h</span>
+                </div>
+            </section>
+
+            <!-- Automation Toggles -->
+            <section class="space-y-3">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider opacity-60">Automação</h3>
+
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-sm font-bold text-white tracking-tight">Iniciar com Windows</span>
+                        <p class="text-[11px] text-neutral-600 mt-0.5">Abrir automaticamente ao ligar o computador</p>
+                    </div>
+                    <button @click="startWithWindows = !startWithWindows"
+                        class="relative inline-flex h-4.5 w-9 shrink-0 cursor-pointer rounded-full transition-colors duration-200"
+                        :class="startWithWindows ? 'bg-[#10b981]' : 'bg-[#1a1a1a] border border-white/5'">
+                        <span
+                            class="inline-block h-3.5 w-3.5 transform rounded-full bg-white transition duration-200 mt-[1px] ml-[1px]"
+                            :class="startWithWindows ? 'translate-x-4.5' : 'translate-x-0'"></span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-sm font-bold text-white tracking-tight">Pausar em tela cheia</span>
+                        <p class="text-[11px] text-neutral-600 mt-0.5">Para jogos e apresentações</p>
+                    </div>
+                    <button @click="pauseOnFullscreen = !pauseOnFullscreen"
+                        class="relative inline-flex h-4.5 w-9 shrink-0 cursor-pointer rounded-full transition-colors duration-200"
+                        :class="pauseOnFullscreen ? 'bg-[#10b981]' : 'bg-[#1a1a1a] border border-white/5'">
+                        <span
+                            class="inline-block h-3.5 w-3.5 transform rounded-full bg-white transition duration-200 mt-[1px] ml-[1px]"
+                            :class="pauseOnFullscreen ? 'translate-x-4.5' : 'translate-x-0'"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Network Config -->
+            <section class="space-y-3">
+                <div class="space-y-1">
+                    <label class="text-sm font-bold text-white">Porta Local</label>
+                    <p class="text-[11px] text-neutral-600">Porta para comunicação local com a rede</p>
+                    <input type="text" x-model="port"
+                        class="w-full h-10 px-4 bg-[#0f0f0f] border border-neutral-800 rounded-xl text-sm font-bold text-white outline-none focus:border-[#10b981] transition-all">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-bold text-white">Chave de Acesso</label>
+                    <p class="text-[11px] text-neutral-600">Token de autenticação para a rede UMLO</p>
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <input type="text" readonly :value="token"
+                                class="w-full h-10 pl-4 pr-12 bg-[#0f0f0f] border border-neutral-800 rounded-xl text-[10px] font-mono font-bold text-neutral-400 outline-none">
+                            <button
+                                class="absolute right-0 top-0 h-10 w-10 flex items-center justify-center text-neutral-600 hover:text-white transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button @click="isSpinning = true; setTimeout(() => isSpinning = false, 600)"
+                            class="flex items-center justify-center h-10 w-10 bg-[#0f0f0f] border border-neutral-800 rounded-xl text-neutral-600 hover:text-white transition-all active:scale-95">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" :class="isSpinning ? 'animate-spin' : ''">
+                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                                <path d="M21 3v5h-5" />
+                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                                <path d="M8 16H3v5" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-neutral-700 italic mt-2 ml-1">Isso encerrará outras sessões ativas</p>
+                </div>
+            </section>
+
+            <!-- Save CTA -->
+            <div class="pt-1 pb-4 shrink-0">
+                <button @click="window.location.href = 'index.html'"
+                    class="w-full h-11 bg-[#10b981] text-[#052e16] font-bold rounded-xl hover:bg-[#0da975] transition-all active:scale-[0.98] shadow-lg shadow-emerald-950/20">
+                    Salvar Configurações
+                </button>
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>
